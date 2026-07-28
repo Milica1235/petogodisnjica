@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="bs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d90429">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Naša Godišnjica">
+    
+    <title>❤</title>
+
+    <style>
+        body{
+            background-color:#fff0f3;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align:center;
+            padding:40px 15px;
+            color: #d90429;
+            margin:0;
+        }
+
+        .card{
+            background:white;
+            padding:20px;
+            border-radius:15px;
+            box-shadow:0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width:400px;
+            margin:0 auto;  
+        }
+
+        h1{
+            font-size:24px;
+            margin-bottom:15px;
+        }
+
+        .slider-container {
+            position:relative;
+            margin:15px 0;
+        }
+
+        .slider-slika {
+            width:100%;
+            height:300px;
+            object-fit:contain;
+            background-color: #fff0f3;
+            border-radius:10px;            
+        }
+
+        .strelice-btn {
+            position:absolute;
+            top:50%;
+            transform:translateY(-50%);
+            background-color:rgba(217, 4, 41, 0.8);
+            color:white;
+            border:none;
+            padding:10px 15px;
+            border-radius:50%;
+            cursor:pointer;
+            font-size:18px;
+            transition:0.3s;
+        }
+
+        .strelice-btn:hover {
+            background-color: #d90429;
+        }
+
+        .btn-lijevo {
+            left:10px;
+        }
+
+        .btn-desno {
+            right:10px;
+        }
+
+        .opis-slike {
+            font-style:italic;
+            color: #555;
+            margin-top:10px;
+            min-height:40px;
+            font-size:16px;
+        }
+
+        .btn-back {
+            display:inline-block;
+            background-color: #ffb3c1;
+            color: #800f2f;
+            padding:10px 20px;
+            border-radius:25px;
+            text-decoration:none;
+            font-weight:bold;
+            margin-top:20px;
+            box-shadow:0 4px 10px rgba(255,179,193,0.5);
+            transition:0.3s;
+        }
+
+        .btn-back:hover {
+            background-color: #ff99ac;
+        }
+
+        .button-group{
+            display:flex;
+            justify-content:space-between;
+            margin-top:20px;
+        }
+
+        .btn-next{
+            display:inline-block;
+            background-color: #d90429;
+            color:white;
+            padding:10px 20px;
+            border-radius:25px;
+            text-decoration:none;
+            font-weight:bold;
+            margin-top:20px;
+            box-shadow:0 4px 10px rgba(217, 4, 41, 0.5);
+            transition:0.3s;
+        }
+
+        .btn-next:hover{
+            background-color: #ef233c;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>Naše uspomene 📷</h1>
+
+        <div class="slider-container">
+            <button class="strelice-btn btn-lijevo" onclick="promijeniSliku(-1)">❮</button>
+            <img id="glavna-slika" class="slider-slika" src="1.jpg" alt="Prva zajednička slika 💌">
+            <button class="strelice-btn btn-desno" onclick="promijeniSliku(1)">❯</button>
+        </div>
+
+        <div class="opis-slike" id="tekst-slike"></div>
+
+        <div class="button-group">
+                <a href="uspomene.html" class="btn-back">⬅ Prethodna</a>
+                <a href="kviz.html" class="btn-next">Sledeća ➡</a>
+        </div>
+    </div>
+
+    <script>
+        const galerija = [
+            {slika: "1.jpg", tekst: "Prva zajednička slika 💌"},
+            {slika: "2.jpg", tekst: "365 💕"},
+            {slika: "3.jpg", tekst: "2x365 💖"},
+            {slika: "4.jpg", tekst: "3x365 💞"},
+            {slika: "5.jpg", tekst: "4x365 💗"}
+        ];
+        
+        let trenutniIndeks = 0;
+
+        function promijeniSliku(korak){
+            trenutniIndeks += korak;
+
+            if(trenutniIndeks < 0)
+                trenutniIndeks = 0;
+
+            if(trenutniIndeks >= galerija.length)
+                trenutniIndeks = galerija.length - 1;
+
+            document.getElementById("glavna-slika").src = galerija[trenutniIndeks].slika;
+            document.getElementById("tekst-slike").innerText = galerija[trenutniIndeks].tekst;
+
+            const btnLijevo = document.querySelector(".btn-lijevo");
+            const btnDesno = document.querySelector(".btn-desno");
+            const tekstElement = document.getElementById("tekst-slike");
+
+            if(trenutniIndeks === 0)
+                btnLijevo.style.display = "none";
+            else
+                btnLijevo.style.display = "block";
+
+            if(trenutniIndeks === galerija.length - 1){
+                btnDesno.style.display = "none";
+                tekstElement.innerHTML = galerija[trenutniIndeks].tekst + 
+                "<br><br><br><b>Ovo su bile samo neke supomene ... one koje smo se sjetili uslikati 🤣 📷</b>" + 
+                "<br><br><b>Spreman za mali kviz ? 😋</b>";
+            }
+            else
+                btnDesno.style.display = "block";
+        }
+
+        promijeniSliku(0);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="bs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d90429">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Naša Godišnjica">
+    
+    <title>❤</title>
+    <style>
+        body{
+            background-color: #fff0f3;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align:center;
+            padding:40px 15px;
+            color: #d90429;
+            margin:0;
+        }
+
+        .card{
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width:400px;
+            margin:0 auto;
+        }
+
+        .pitanje{
+            font-size:20px;
+            font-weight:bold;
+            margin-bottom:20px;
+        }
+
+        .opcija-btn{
+            display:block;
+            width:100%;
+            background-color: #ffccd5;
+            color: #800f2f;
+            border:2px solid transparent;
+            padding:12px;
+            margin-bottom:10px;
+            border-radius:10px;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .opcija-btn:hover{
+            background-color: #ffb3c1;
+        }
+
+        .odgovor-poruka{
+            margin-top:15px;
+            font-size:18px;
+            font-weight:bold;
+            min-height:25px;
+            display:none;
+        }
+
+        .tacno{
+            color: #2a9d8f;
+        }
+
+        .netacno{
+            color: #e76f51;
+        }
+
+        .button-group{
+            display:flex;
+            justify-content:space-between;
+            margin-top:25px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:10px 15px;
+            border-radius:25px;
+            text-decoration:none;
+            font-weight:bold;
+            transition:0.5s;
+        }
+
+        .btn-back{
+            background-color: #ffb3c1;
+            color: #800f2f;
+        }
+
+        .btn-next{
+            background-color: #d90429;
+            color:white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>Mini kviz ⏳</h1>
+
+        <div id="kviz-kontejner">
+            <div class="pitanje" id="pitanje-tekst">pitanje 1</div>
+            <div id="opcije-kontejner"></div>
+            <div class="odgovor-poruka" id="poruka-box"></div>
+        </div>
+
+        <div class="button-group">
+            <a href="galerija.html" class="btn btn-back">⬅ Prethodna</a>
+            <a href="zavrsna.html" class="btn btn-next" id="dugme-zavrsi" style="display: none;">Sledeća ➡</a>
+        </div>
+    </div>
+
+<script>
+    const pitanja=[
+        {
+            tekst: "Gdje smo se upoznali ? 🌎",
+            opcije:["San Remo", "Flores", "Slapovi"],
+            tacanOdgovor:1,
+            porukaTacan:"Bravo dragi 🎉",
+            porukaNetacan:"MOLIM, pogrešan odgovor ? 🙄"
+        },
+
+        {
+            tekst: "A gdje je bio prvi dejt ? 🍸",
+            opcije:["Flores", "Slapovi", "San Remo"],
+            tacanOdgovor:2,
+            porukaTacan:"Odlično, pamćenje te još uvijek služi 😜✨",
+            porukaNetacan:"Zar ovo da ne znaš 🙄"
+        },
+        
+        {
+            tekst: "Kog datuma smo se upoznali ? 📆",
+            opcije:["07.09.2021.", "09.07.2022.", "09.07.2021."],
+            tacanOdgovor:2,
+            porukaTacan:"Svaka čast, ovo je bilo trik pitanje ✨",
+            porukaNetacan:"Vau, to si zaboravio 😭"
+        },
+
+        {
+            tekst: "Ko je inicirao prvi poljubac ? 💋",
+            opcije:["Mica", "Rašo"],
+            tacanOdgovor:1,
+            porukaTacan:"Hmm dobro bilo je 50/50 posto šanse da pogodiš 😅",
+            porukaNetacan:"Hajde probaj još jednom 🤨"
+        },
+
+        {
+            tekst: "I za kraj, da li me stvarno voliš 🥺",
+            opcije:["Da", "Apsolutno", "Volim te najviše na svijetu"],
+            tacanOdgovor:2,
+            porukaTacan:"Pa znači stvarno me volišš 🥰",
+            porukaNetacan:"Hmmm probaj još jednom 🤨"
+        }
+    ];
+
+    let trenutnoPitanje = 0;
+
+    function prikaziPitanja(){
+        const pitanjeObj = pitanja[trenutnoPitanje];
+        document.getElementById("pitanje-tekst").innerText=pitanjeObj.tekst;
+
+        const opcijeKontejner = document.getElementById("opcije-kontejner");
+        opcijeKontejner.innerHTML = "";
+        document.getElementById("poruka-box").style.display = "none";
+
+        pitanjeObj.opcije.forEach((opcija, index) => {
+            const btn = document.createElement("button");
+
+            btn.className = "opcija-btn";
+            btn.innerText = opcija;
+            btn.onclick = () => provjeriOdgovor(index);
+            opcijeKontejner.appendChild(btn);
+        });
+    }
+
+    function provjeriOdgovor(odabraniIndex){
+        const pitanjeObj = pitanja[trenutnoPitanje];
+        const porukaBox = document.getElementById("poruka-box");
+
+        porukaBox.style.display = "block";
+
+        const svaDugmad = document.querySelectorAll(".opcija-btn");
+
+        svaDugmad.forEach(btn => btn.disabled = true);
+
+        if(odabraniIndex === pitanjeObj.tacanOdgovor){
+            porukaBox.innerText = pitanjeObj.porukaTacan;
+            porukaBox.className = "odgovor-poruka tacno";
+
+            setTimeout(() => {
+                trenutnoPitanje++;
+                if(trenutnoPitanje < pitanja.length){
+                    prikaziPitanja();
+                }
+                else{
+                    zavrsiKviz();
+                }
+            }, 2000);
+        }
+        else{
+            porukaBox.innerText = pitanjeObj.porukaNetacan;
+            porukaBox.className = "odgovor-poruka netacno";
+
+            setTimeout(() => {
+                porukaBox.style.display = "none";
+                svaDugmad.forEach(btn => btn.disabled = false);
+            }, 1500);
+        }
+    }
+
+    function zavrsiKviz(){
+        document.getElementById("kviz-kontejner").innerHTML = "<div class='pitanje'>Svaka čast, položio si 😋 </div>";
+        document.getElementById("dugme-zavrsi").style.display = "inline-block";
+    }
+
+    prikaziPitanja();
+</script>
+
+</body>
+
+</html>

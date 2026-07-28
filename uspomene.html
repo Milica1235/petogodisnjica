@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=devise-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d90429">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Naša Godišnjica">
+
+    <title>❤</title>
+    <style>
+        body{
+            background-color: #fff0f3;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align:center;
+            padding:50px 20px;
+            color: #d90429;
+            margin:0;
+        }
+
+        .card{
+            background:white;
+            padding:30px 20px;
+            border-radius:15px;
+            box-shadow:0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width:400px;
+            margin:0 auto;
+        }
+
+        h1{
+            font-size:26px;
+            margin-bottom:5px;
+        }
+
+        .timer-box{
+            font-size:22px;
+            font-weight:bold;
+            margin:20px 0;
+            padding:20px;
+            background-color: #ffccd5;
+            border-radius:10px;
+            color: #800f1f;
+            line-height:1.5;
+        }
+
+        .button-group{
+            display:flex;
+            justify-content:space-between;
+            margin-top:25px;
+        }
+
+        .btn{
+            display:inline-block;
+            background-color: #d90429;
+            color:white;
+            padding:12px 25px;
+            border-radius:25px;
+            text-decoration:none;
+            font-weight:bold;
+            margin-top:15px;
+            box-shadow:0 4px 10px rgba(217, 4, 41, 0.3);
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background-color: #ef233c;
+        }
+
+        .btn-back{
+            background-color: #ffb3c1;
+            color: #800f2f;
+            box-shadow:0 4px 10px rgba(255, 179, 193, 0.5);
+        }
+
+        .btn-back:hover{
+            background-color: #ff99ac;
+        }
+    </style>
+</head>
+
+<div class="card">
+    <h1>Zajedno smo već ...</h1>
+
+    <div class="timer-box" id="ljubavni-tajmer">racunam vrijeme</div>
+
+    <p style="font-size: 14px; color: #888;">... i svaka sekunda je predivna 💕</p>
+
+    <div class=button-group>
+        <a href="index.html" class="btn btn-back">⬅ Prethodna</a>
+        <a href="galerija.html" class="btn">Sledeća ➡</a>
+    </div>
+
+</div>
+
+<script>
+    const startniDatum = new Date("2021-07-29T00:00:00").getTime();
+
+    function azurirajTajmer(){
+        const sada = new Date().getTime();
+        const razlika = sada - startniDatum;
+
+        const dana = Math.floor(razlika / (1000 * 60 * 60 * 24));
+        const sati = Math.floor((razlika % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minuta = Math.floor((razlika % (1000 * 60 * 60)) / (1000 * 60));
+        const sekundi = Math.floor((razlika % (1000 * 60)) / 1000);
+
+        document.getElementById("ljubavni-tajmer").innerHTML =
+                dana + " dana <br>" + 
+                sati + " sati <br>" + 
+                minuta + " minuta <br>" + 
+                sekundi + " sekundi";
+    }
+
+    setInterval(azurirajTajmer, 1000);
+    azurirajTajmer();
+</script>
+
+</html>

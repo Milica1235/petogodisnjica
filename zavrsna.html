@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="bs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d90429">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Naša Godišnjica">
+
+    <title>Srećna godišnjica! ❤</title>
+
+    <style>
+        body {
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 40px 15px;
+            color: #d90429;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: 0 auto;  
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .heart-icon {
+            font-size: 50px;
+            margin: 15px 0;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .poruka {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .button-group a {
+            flex: 1;
+            text-align: center;
+            padding: 12px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            box-sizing: border-box;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-back {
+            background-color: #ffb3c1;
+            color: #800f2f;
+            box-shadow: 0 4px 10px rgba(255, 179, 193, 0.5);
+        }
+
+        .btn-back:hover {
+            background-color: #ff99ac;
+        }
+
+        .btn-restart {
+            background-color: #d90429;
+            color: white;
+            box-shadow: 0 4px 10px rgba(217, 4, 41, 0.5);
+        }
+
+        .btn-restart:hover {
+            background-color: #ef233c;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>5 Godina Ljepote! ✨</h1>
+        <div class="heart-icon">💖</div>
+        
+        <div class="poruka">
+            Hvala ti za svaku prelijepu uspomenu, svaki osmijeh i zagrljaj u proteklih 5 godina.<br>Ti si moje omiljeno mjesto na svijetu.🌎<br><br>
+            <b>Volim te najviše! 💌</b>
+        </div>
+
+        <div class="button-group">
+            <a href="kviz.html" class="btn-back">Nazad</a>
+            <a href="index.html" class="btn-restart">Ispočetka 🔄</a>
+        </div>
+    </div>
+</body>
+
+</html>
